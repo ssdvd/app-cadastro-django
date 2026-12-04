@@ -153,3 +153,20 @@ cython_debug/
 
 # JetBrains
 .idea/
+
+# Segredos e artefatos locais: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tfvars
+!*.tfvars.example
+*.tfstate
+*.tfstate.*
+**/.terraform/*
+db.sqlite3
+__pycache__/
+*.pyc
+venv/
+.venv/

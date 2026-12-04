@@ -1,4 +1,5 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
+from django.views.decorators.http import require_POST
 from estoqueapp.forms import ItensForm
 from estoqueapp.models import Itens
 
@@ -40,7 +41,9 @@ def update(request, pk):
         form.save()
         return redirect('home')
 
+# Só por POST com token CSRF: por GET, um link ou <img> em qualquer página apagaria o item.
+@require_POST
 def delete(request, pk):
-    db = Itens.objects.get(pk=pk)
+    db = get_object_or_404(Itens, pk=pk)
     db.delete()
     return redirect(home)

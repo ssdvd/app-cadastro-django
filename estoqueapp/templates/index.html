@@ -39,7 +39,7 @@
                     <td>
                         <a href="/view/{{dbs.id}}/" class="btn btn-info">Visualizar</a>
                         <a href="/edit/{{dbs.id}}/" class="btn btn-primary">Editar</a>
-                        <a href="/delete/{{dbs.id}}/" class="btn btn-danger btnDel">Deletar</a>
+                        <form action="/delete/{{dbs.id}}/" method="post" style="display:inline">{% csrf_token %}<button type="submit" class="btn btn-danger btnDel">Deletar</button></form>
                     </td>
                 </tr>
                 {% endfor %}
