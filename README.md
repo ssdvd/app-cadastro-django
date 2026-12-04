@@ -61,10 +61,12 @@ A conexão com o banco e a chave do Django são lidas de variáveis de ambiente:
 | `DB_NAME` | `appdjango` | Nome do banco |
 | `DB_USER` | `root` | Usuário |
 | `DB_PASSWORD` | vazio | Senha |
-| `DJANGO_SECRET_KEY` | `troque-esta-chave` | Chave secreta do Django; defina uma própria fora do ambiente local |
+| `DJANGO_SECRET_KEY` | aleatória a cada início | Chave secreta do Django. Defina uma fixa fora do ambiente local, senão as sessões caem a cada reinício |
+| `DJANGO_DEBUG` | desligado | `1` liga o modo debug. Use só na sua máquina |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Domínios ou IPs que o app atende, separados por vírgula (na EC2, o IP público) |
 
 ```bash
-export DB_HOST=localhost DB_USER=root DB_PASSWORD=SUA_SENHA
+export DB_HOST=localhost DB_USER=root DB_PASSWORD=SUA_SENHA DJANGO_DEBUG=1
 python manage.py migrate
 python manage.py runserver
 ```
@@ -77,6 +79,7 @@ Acesse <http://localhost:8000>.
 docker build -t app-cadastro-django .
 docker run -p 8000:8000 \
   -e DB_HOST=SEU_HOST -e DB_USER=SEU_USUARIO -e DB_PASSWORD=SUA_SENHA \
+  -e DJANGO_SECRET_KEY=SUA_CHAVE -e DJANGO_ALLOWED_HOSTS=localhost \
   app-cadastro-django
 ```
 
